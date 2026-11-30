@@ -104,6 +104,7 @@ jobs:
           init.write_text(text, encoding="utf-8")
           PY
           uv lock
+          uv run --locked readme-standards render --all --write
 
       - name: Commit release metadata
         shell: bash
@@ -112,6 +113,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add \
+            README.md \
+            ':(glob)packages/*/README.md' \
             pyproject.toml \
             packages/wyrmctl/pyproject.toml \
             packages/wyrmctl-cloudflare/pyproject.toml \

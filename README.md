@@ -6,7 +6,7 @@
 <p align="center">Workspace root for wyrmctl, an owner-scoped Nginx Proxy Manager controller.</p>
 <p align="center">
 <a href="https://pypi.org/project/wyrmctl-workspace/"><img alt="pypi: wyrmctl-workspace unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=wyrmctl-workspace%20unpublished&amp;labelColor=1E293B&amp;color=92400E"></a>
-<a href="https://github.com/groupsum/wyrmctl/blob/master/pyproject.toml"><img alt="Source version: 0.4.9" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.9&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/pyproject.toml"><img alt="Source version: 0.4.10" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.10&amp;labelColor=1E293B&amp;color=4338CA"></a>
 <a href="https://github.com/groupsum/wyrmctl/blob/master/pyproject.toml"><img alt="Python: &gt;=3.10" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10&amp;labelColor=1E293B&amp;color=0F766E"></a>
 <a href="https://github.com/groupsum/wyrmctl/blob/master/pyproject.toml"><img alt="Layer: workspace" src="https://img.shields.io/static/v1?label=Layer&amp;message=workspace&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 <a href="https://github.com/groupsum/wyrmctl/blob/master/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
