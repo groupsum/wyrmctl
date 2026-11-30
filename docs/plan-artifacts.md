@@ -12,7 +12,8 @@ The NPM live-state fingerprint is scoped to the reviewed plan. It covers all
 resources owned by every owner represented in the plan, together with foreign
 or unmanaged resources that could collide with a target natural key, proxy
 domain, reusable certificate domain set, or explicit certificate/access-list
-ID. This permits independent owners to plan and apply concurrently without
+ID. Access-list targets use their names as natural keys and contribute an empty
+domain list. This permits independent owners to plan and apply concurrently without
 weakening optimistic concurrency for the resources that can affect either
 plan. A same-owner change or a newly introduced collision still makes the plan
 stale and fails closed. Artifacts produced by versions that used the former

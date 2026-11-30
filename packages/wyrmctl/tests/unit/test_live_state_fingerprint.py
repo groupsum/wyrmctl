@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from wyrmctl.artifacts.live_state import scoped_live_state_fingerprint
+from wyrmctl.contracts import semantic_digest
 from wyrmctl.models import (
+    DesiredAccessList,
     DesiredCertificate,
     DesiredProxyHost,
     ExistingResource,
@@ -135,6 +137,33 @@ def test_explicit_access_list_id_change_invalidates_plan() -> None:
     after = ExistingState(access_lists=(_access_list(8, owner="owner-b", name="changed"),))
 
     assert scoped_live_state_fingerprint(plan, before) != scoped_live_state_fingerprint(plan, after)
+
+
+def test_desired_access_list_fingerprint_uses_name_and_empty_domains() -> None:
+    desired = DesiredAccessList.from_mapping(
+        {
+            "name": "private",
+            "meta": {"managed_by": "wyrmctl", "owner": "owner-a", "resource_id": "acl.private"},
+        },
+        path="access_list",
+    )
+    plan = Plan((PlanOperation(PlanAction.CREATE, desired.kind, desired=desired),), (), 0)
+    fingerprint = scoped_live_state_fingerprint(plan, ExistingState())
+
+    assert fingerprint == semantic_digest(
+        {
+            "scopeVersion": 1,
+            "owners": ["owner-a"],
+            "targets": [{"kind": desired.kind.value, "natural_key": "private", "domain_names": []}],
+            "resources": [],
+        }
+    )
+    assert fingerprint != scoped_live_state_fingerprint(
+        plan, ExistingState(access_lists=(_access_list(8, owner="owner-b"),))
+    )
+    assert fingerprint == scoped_live_state_fingerprint(
+        plan, ExistingState(access_lists=(_access_list(8, owner="owner-b", name="other"),))
+    )
 
 
 def test_fingerprint_is_deterministic_across_live_resource_order() -> None:
