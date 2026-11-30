@@ -71,7 +71,7 @@ def _target(resource: Any) -> dict[str, Any]:
     return {
         "kind": resource.kind.value,
         "natural_key": _json_key(resource.natural_key),
-        "domain_names": sorted(resource.domain_names),
+        "domain_names": [] if resource.kind == ResourceKind.ACCESS_LIST else sorted(resource.domain_names),
     }
 
 
