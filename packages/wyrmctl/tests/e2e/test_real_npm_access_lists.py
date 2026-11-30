@@ -58,6 +58,9 @@ def test_real_npm_access_list_create_readback_update_delete_and_proxy_reference(
         assert main([*common_args(), "apply", str(write_doc(tmp_path, desired))]) == 0
 
         acl = list_by_name(npm, ResourceKind.ACCESS_LIST, acl_name)
+        assert acl.identity is not None
+        assert acl.identity.owner == run
+        assert acl.identity.resource_id == f"{run}.acl"
         assert acl.raw["satisfy_any"] == 0
         assert acl.raw.get("items", []) == []
         assert acl.raw.get("clients", []) == []

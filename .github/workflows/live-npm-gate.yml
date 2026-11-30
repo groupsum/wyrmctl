@@ -1,5 +1,5 @@
 ---
-name: Live NPM Gate
+name: Portwyrm Acceptance
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
     - cron: "23 4 * * *"
 
 concurrency:
-  group: wyrmctl-live-npm-gate-${{ github.ref }}
+  group: wyrmctl-portwyrm-acceptance-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -18,6 +18,9 @@ jobs:
   e2e:
     runs-on:
       group: shortlived
+    env:
+      COMPOSE_FILE: deploy/portwyrm/compose.ci.yml
+      COMPOSE_PROJECT_NAME: wyrmctl-portwyrm-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-uv-python

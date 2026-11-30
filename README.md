@@ -474,16 +474,18 @@ uv run pytest
 uv build --package wyrmctl
 ```
 
-Run real NPM E2E tests against the bundled CI stack:
+Run the live Wyrmctl suite against the pinned Portwyrm image:
 
 ```bash
-docker compose -f deploy/npm/compose.ci.yml up -d
+export COMPOSE_FILE=deploy/portwyrm/compose.ci.yml
+export COMPOSE_PROJECT_NAME=wyrmctl-portwyrm-local
+docker compose up -d
 export NPMCTL_REAL_NPM=1
-export NPM_BASE_URL=http://127.0.0.1:8181/api
-export NPM_IDENTITY=admin@example.com
-export NPM_SECRET=changeme
+export NPM_BASE_URL="http://$(docker compose port portwyrm 81)/api"
+export NPM_IDENTITY=admin@example.test
+export NPM_SECRET=wyrmctl-test-password
 uv run pytest --no-cov -m npm packages/wyrmctl/tests/e2e
-docker compose -f deploy/npm/compose.ci.yml down
+docker compose down --volumes
 ```
 
 ### Notes for Maintainers

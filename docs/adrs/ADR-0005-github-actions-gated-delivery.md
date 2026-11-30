@@ -2,5 +2,5 @@
 
 Status: accepted
 
-CI, docs/SSOT, Python Matrix, Live NPM Gate, and release are separate gated flows with concurrency controls.
-The dispatchable release flow starts CI, Docs/SSOT, Python Matrix, and Live NPM Gate for the selected ref, requires all to succeed, and only then performs selected GitHub Release and PyPI publication actions.
+CI, Docs and SSOT, Python Matrix, Portwyrm Acceptance, and release are separate workflows with concurrency controls.
+The release workflow requires Portwyrm API acceptance for Wyrmctl, along with CI, Docs and SSOT, and the Python Matrix. Stock Nginx Proxy Manager acceptance belongs to npmctl.

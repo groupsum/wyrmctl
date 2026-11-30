@@ -260,7 +260,7 @@ jobs:
 
           live_started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           gh workflow run live-npm-gate.yml --repo "$REPO" --ref "$TARGET_REF"
-          wait_for_success live-npm-gate.yml "Live NPM Gate" "$live_started"
+          wait_for_success live-npm-gate.yml "Portwyrm Acceptance" "$live_started"
 
   build:
     needs: [prepare, gates]

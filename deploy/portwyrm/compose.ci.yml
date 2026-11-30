@@ -1,0 +1,11 @@
+---
+services:
+  portwyrm:
+    image: ghcr.io/groupsum/portwyrm@sha256:b8f912e75c24e8421c5fe6b8b7fa121022b2d262708454821c25e5410c2d7bf4
+    network_mode: bridge
+    ports:
+      - "127.0.0.1::81"
+    environment:
+      INITIAL_ADMIN_EMAIL: admin@example.test
+      INITIAL_ADMIN_PASSWORD: wyrmctl-test-password
+      PORTWYRM_INITIAL_ADMIN_REQUIRE_PASSWORD_CHANGE: "0"

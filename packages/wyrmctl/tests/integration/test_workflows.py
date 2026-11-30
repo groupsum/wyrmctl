@@ -35,7 +35,8 @@ def test_workflow_trigger_and_gate_semantics() -> None:
         "3.14",
     ]
 
-    assert live_npm["name"] == "Live NPM Gate"
+    assert live_npm["name"] == "Portwyrm Acceptance"
+    assert live_npm["jobs"]["e2e"]["env"]["COMPOSE_FILE"] == "deploy/portwyrm/compose.ci.yml"
     assert "workflow_dispatch" in live_npm["on"]
     assert "workflow_run" not in live_npm["on"]
 

@@ -10,6 +10,9 @@ from typing import Any
 from wyrmctl.contracts import semantic_digest
 from wyrmctl.errors import CapabilityError, ValidationError
 from wyrmctl.models import ResourceKind
+from wyrmctl.profile import NPMCTL_PROFILE, current_profile
+
+_ACCESS_LISTS_PATH = "/nginx/access-lists"
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +57,7 @@ class Capabilities:
     certificate_request: bool = False
     certificate_renew: bool = False
     schema_version: str | None = None
+    access_list_metadata: bool = True
 
     @classmethod
     def empty(cls) -> Capabilities:
@@ -105,10 +109,14 @@ class Capabilities:
         if isinstance(info, dict):
             raw_version = info.get("version")
             version = str(raw_version) if raw_version is not None else None
+        access_lists = _detect(paths, _ACCESS_LISTS_PATH)
+        access_list_metadata = not (current_profile() == NPMCTL_PROFILE and _rejects_access_list_metadata(paths))
+        if not access_list_metadata:
+            access_lists = ResourceCapabilities(list=access_lists.list, get=access_lists.get)
         return cls(
             proxy_hosts=_detect(paths, "/nginx/proxy-hosts"),
             certificates=_detect(paths, "/nginx/certificates"),
-            access_lists=_detect(paths, "/nginx/access-lists"),
+            access_lists=access_lists,
             redirection_hosts=_detect(paths, "/nginx/redirection-hosts"),
             dead_hosts=_detect(paths, "/nginx/dead-hosts"),
             streams=_detect(paths, "/nginx/streams"),
@@ -124,6 +132,7 @@ class Capabilities:
                 "post",
             ),
             schema_version=version,
+            access_list_metadata=access_list_metadata,
         )
 
     def for_kind(self, kind: ResourceKind) -> ResourceCapabilities:
@@ -192,6 +201,18 @@ def _detect(paths: dict[str, Any], collection: str) -> ResourceCapabilities:
         delete="delete" in item_methods,
         update_method=update_method,
     )
+
+
+def _rejects_access_list_metadata(paths: dict[str, Any]) -> bool:
+    schema: Any = paths.get(_ACCESS_LISTS_PATH)
+    for key in ("post", "requestBody", "content", "application/json", "schema"):
+        if not isinstance(schema, dict):
+            return False
+        schema = schema.get(key)
+    if not isinstance(schema, dict) or schema.get("additionalProperties") is not False:
+        return False
+    properties = schema.get("properties")
+    return not isinstance(properties, dict) or "meta" not in properties
 
 
 def _methods(path_item: Any) -> set[str]:

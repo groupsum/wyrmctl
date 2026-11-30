@@ -182,6 +182,21 @@ def compute_plan(
         if opts.owner and identity.owner != opts.owner:
             continue
 
+        if resource.kind == ResourceKind.ACCESS_LIST and not capabilities.access_list_metadata:
+            conflicts.append(
+                PlanConflict(
+                    code="access_list_metadata_unsupported",
+                    message=(
+                        "This Nginx Proxy Manager API rejects access-list ownership metadata. "
+                        "Create the access list in Nginx Proxy Manager and use access_list_id on the proxy host."
+                    ),
+                    kind=resource.kind,
+                    owner=identity.owner,
+                    resource_id=identity.resource_id,
+                )
+            )
+            continue
+
         existing_same_identity = existing_by_identity.get(identity_key)
         if existing_same_identity is not None and existing_same_identity.natural_key != resource.natural_key:
             conflicts.append(

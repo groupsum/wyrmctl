@@ -16,8 +16,10 @@ The repository contains the Portwyrm CLI helper local composite actions and gate
 - `CI`: lint, format, YAML lint, pytest, schema gate.
 - `Docs and SSOT`: runs after CI succeeds.
 - `Python Matrix`: runs pytest on Python 3.10, 3.11, 3.12, 3.13, and 3.14.
-- `Live NPM Gate`: starts Nginx Proxy Manager in Docker and runs opt-in pytest E2E.
-- `Release`: dispatches CI, Docs/SSOT, `Python Matrix`, and `Live NPM Gate`, waits for all to pass on the release ref, then builds. When PyPI publishing is enabled, PyPI upload must succeed before the GitHub Release is created or updated. Dispatch checkboxes control GitHub Release creation and PyPI publishing.
+- `Portwyrm Acceptance` starts a pinned Portwyrm image and runs the live Wyrmctl suite, including access-list ownership metadata round trips.
+- `Release` dispatches CI, Docs/SSOT, `Python Matrix`, and `Portwyrm Acceptance` on the release ref. It builds after all four pass. Dispatch inputs control GitHub Release creation and PyPI publishing.
+
+The [npmctl repository](https://github.com/groupsum/npmctl) owns acceptance against stock Nginx Proxy Manager.
 
 Each workflow uses concurrency groups to avoid overlapping mutable runs.
 

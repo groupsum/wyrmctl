@@ -1,31 +1,35 @@
 ---
-name: wyrmctl real NPM E2E
-description: Start Nginx Proxy Manager in Docker and run opt-in real API pytest tests.
+name: Wyrmctl Portwyrm acceptance
+description: Start Portwyrm in Docker and exercise the API used by Wyrmctl.
 runs:
   using: composite
   steps:
     - shell: bash
       run: |
-        docker compose -f deploy/npm/compose.ci.yml up -d
+        docker compose up -d
+        api_url="http://$(docker compose port portwyrm 81)/api"
         for i in $(seq 1 120); do
-          if curl -fsS http://127.0.0.1:8181/api/ >/dev/null; then
+          if curl -fsS "$api_url/" >/dev/null; then
+            echo "NPM_BASE_URL=$api_url" >> "$GITHUB_ENV"
             exit 0
           fi
-          docker compose -f deploy/npm/compose.ci.yml ps
+          docker compose ps
           sleep 2
         done
-        docker compose -f deploy/npm/compose.ci.yml logs --no-color
+        docker compose logs --no-color
         exit 1
     - shell: bash
       env:
         NPMCTL_REAL_NPM: "1"
-        NPM_BASE_URL: http://127.0.0.1:8181/api
-        NPM_IDENTITY: admin@example.com
-        NPM_SECRET: changeme
+        NPM_IDENTITY: admin@example.test
+        NPM_SECRET: wyrmctl-test-password
       run: uv run pytest -m npm packages/wyrmctl/tests/e2e --cov=wyrmctl --cov-report=xml:real-npm-coverage.xml --cov-report=term-missing --cov-fail-under=0
     - if: always()
       shell: bash
-      run: docker compose -f deploy/npm/compose.ci.yml logs --no-color > npm-e2e-container.log || true
+      run: docker compose logs --no-color > npm-e2e-container.log || true
+    - if: always()
+      shell: bash
+      run: docker compose down --volumes
     - if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any
 
@@ -313,24 +314,17 @@ def _with_npm_2104_compatibility(caps: Capabilities) -> Capabilities:
     if not (certs.list and certs.create and certs.delete):
         certs = ResourceCapabilities(list=True, create=True, get=False, update=False, delete=True)
     access_lists = caps.access_lists
-    if not (access_lists.list and access_lists.create and access_lists.update and access_lists.delete):
+    if caps.access_list_metadata and not (
+        access_lists.list and access_lists.create and access_lists.update and access_lists.delete
+    ):
         access_lists = ResourceCapabilities(
             list=True, create=True, get=True, update=True, delete=True, update_method="put"
         )
-    return Capabilities(
+    return replace(
+        caps,
         proxy_hosts=proxy,
         certificates=certs,
         access_lists=access_lists,
-        redirection_hosts=caps.redirection_hosts,
-        dead_hosts=caps.dead_hosts,
-        streams=caps.streams,
-        quic_passthrough_hosts=caps.quic_passthrough_hosts,
-        users=caps.users,
-        settings=caps.settings,
-        audit_log=caps.audit_log,
-        certificate_request=caps.certificate_request,
-        certificate_renew=caps.certificate_renew,
-        schema_version=caps.schema_version,
     )
 
 
