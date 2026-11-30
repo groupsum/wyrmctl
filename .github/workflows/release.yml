@@ -69,7 +69,7 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          cat > /tmp/wyrmctl-bump-version.py <<'PY'
+          python - <<'PY'
           import os
           import re
           from pathlib import Path
@@ -103,7 +103,6 @@ jobs:
           )
           init.write_text(text, encoding="utf-8")
           PY
-          python /tmp/wyrmctl-bump-version.py
           uv lock
 
       - name: Commit release metadata
