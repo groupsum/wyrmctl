@@ -1,0 +1,5 @@
+[brands.wyrmctl]
+name = "Wyrmctl"
+homepage = "https://github.com/groupsum/wyrmctl"
+logo_url = "https://raw.githubusercontent.com/groupsum/wyrmctl/master/docs/images/marketing/npmctl-architecture-infographic.png"
+logo_alt = "Wyrmctl architecture diagram"

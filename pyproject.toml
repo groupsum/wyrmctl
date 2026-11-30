@@ -39,6 +39,12 @@ classifiers = [
   "Typing :: Typed",
 ]
 
+[project.urls]
+Repository = "https://github.com/groupsum/wyrmctl"
+Documentation = "https://github.com/groupsum/wyrmctl/tree/master/docs"
+Issues = "https://github.com/groupsum/wyrmctl/issues"
+Wyrmctl = "https://pypi.org/project/wyrmctl/"
+
 [tool.uv]
 package = false
 
@@ -140,3 +146,48 @@ exclude_lines = [
   "if TYPE_CHECKING:",
   "if __name__ == .__main__.:",
 ]
+
+[tool.readme_standards]
+policy = "package-guide-v1"
+brand = "wyrmctl"
+brand_catalog = "branding/brands.toml"
+repository = "https://github.com/groupsum/wyrmctl"
+ref = "master"
+package_path = "."
+layer = "workspace"
+lifecycle = "active"
+license_file = "LICENSE"
+
+[tool.readme_standards.distributions.pypi]
+name = "wyrmctl-workspace"
+published = false
+
+[tool.readme_standards.examples.quick_start]
+source = "examples/readme/quick_start.py"
+expected_exit_code = 0
+test = "packages/wyrmctl/tests/unit/test_cli_versioning.py"
+
+[tool.readme_standards.examples.usage]
+source = "examples/readme/usage.py"
+expected_exit_code = 0
+test = "packages/wyrmctl/tests/unit/test_cli_versioning.py"
+
+[tool.readme_standards.statuses.readme]
+label = "CI gate"
+url = "https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml"
+
+[tool.readme_standards.statuses.tests]
+label = "repository CI"
+url = "https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml"
+
+[tool.readme_standards.statuses.certification]
+label = "not certified"
+url = "https://github.com/groupsum/wyrmctl/blob/master/README.md#certification-status"
+
+[tool.readme_standards.statuses.governance]
+label = "repository policy"
+url = "https://github.com/groupsum/wyrmctl/blob/master/AGENTS.md"
+
+[tool.readme_standards.statuses.evidence]
+label = "test suite"
+url = "https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl/tests/unit/test_cli_versioning.py"

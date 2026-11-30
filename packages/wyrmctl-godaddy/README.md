@@ -1,35 +1,41 @@
-<h1 align="center">wyrmctl-godaddy</h1>
+# wyrmctl-godaddy
 
-<p align="center"><strong>GoDaddy DNS provider plugin for Portwyrm through wyrmctl</strong></p>
-
+<!-- readme-standards:begin branding -->
+<p align="center"><a href="https://github.com/groupsum/wyrmctl"><img src="https://raw.githubusercontent.com/groupsum/wyrmctl/master/docs/images/marketing/npmctl-architecture-infographic.png" alt="Wyrmctl architecture diagram" width="300"></a></p>
+<p align="center"><strong>wyrmctl-godaddy</strong></p>
+<p align="center">GoDaddy DNS provider extension for wyrmctl.</p>
 <p align="center">
-  Extend <code>wyrmctl</code> with GoDaddy-backed DNS record management for declarative workflows, provider discovery, and DNS-aware automation.
+<a href="https://pypi.org/project/wyrmctl-godaddy/"><img alt="pypi: wyrmctl-godaddy" src="https://img.shields.io/pypi/v/wyrmctl-godaddy?labelColor=1E293B&amp;color=1D4ED8"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/pyproject.toml"><img alt="Source version: 0.4.9" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.4.9&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=1E293B&amp;color=0F766E"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/pyproject.toml"><img alt="Layer: dns-provider" src="https://img.shields.io/static/v1?label=Layer&amp;message=dns-provider&amp;labelColor=1E293B&amp;color=6D28D9"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=1E293B&amp;color=166534"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=1E293B&amp;color=86198F"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md#notices"><img alt="Notice: not required" src="https://img.shields.io/static/v1?label=Notice&amp;message=not%20required&amp;labelColor=1E293B&amp;color=475569"></a>
 </p>
-
 <p align="center">
-  <a href="https://pypi.org/project/wyrmctl-godaddy/"><img src="https://img.shields.io/pypi/v/wyrmctl-godaddy.svg" alt="PyPI version"></a>
-  <a href="https://pypi.org/project/wyrmctl-godaddy/"><img src="https://img.shields.io/pypi/pyversions/wyrmctl-godaddy.svg" alt="Python versions"></a>
-  <a href="https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml"><img src="https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
-  <a href="https://github.com/groupsum/wyrmctl/blob/master/.ssot/registry.json"><img src="https://img.shields.io/badge/SSOT-governed-2f6f4e.svg" alt="SSOT governed"></a>
-  <a href="https://github.com/groupsum/wyrmctl/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache 2.0 License"></a>
+<a href="https://pypi.org/project/wyrmctl-godaddy/"><img alt="Monthly PyPI downloads: wyrmctl-godaddy" src="https://img.shields.io/pypi/dm/wyrmctl-godaddy?labelColor=1E293B&amp;color=0E7490"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md"><img alt="README hits: wyrmctl-godaddy" src="https://hits.sh/github.com/groupsum/wyrmctl/packages/wyrmctl-godaddy/README.md.svg?label=README%20hits&amp;labelColor=1E293B&amp;color=0E7490"></a>
 </p>
-
 <p align="center">
-  <a href="https://hits.sh/github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md/"><img src="https://hits.sh/github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md.svg?label=wyrmctl-godaddy%20package%20hits" alt="wyrmctl-godaddy package hits"></a>
-  <a href="https://pepy.tech/projects/wyrmctl-godaddy"><img src="https://static.pepy.tech/badge/wyrmctl-godaddy" alt="wyrmctl-godaddy downloads"></a>
+<a href="https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=1E293B&amp;color=1D4ED8"></a>
+<a href="https://github.com/groupsum/wyrmctl/actions/workflows/ci.yml"><img alt="Tests: repository CI" src="https://img.shields.io/static/v1?label=Tests&amp;message=repository%20CI&amp;labelColor=1E293B&amp;color=0F766E"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=1E293B&amp;color=92400E"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/AGENTS.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=1E293B&amp;color=4338CA"></a>
+<a href="https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/tests/test_godaddy.py"><img alt="Evidence: test suite" src="https://img.shields.io/static/v1?label=Evidence&amp;message=test%20suite&amp;labelColor=1E293B&amp;color=6D28D9"></a>
 </p>
+<p align="center"><a href="#overview">Overview</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#usage">Usage</a> · <a href="#public-api-and-import-surfaces">API</a> · <a href="#contributing">Contributing</a> · <a href="#governance">Governance</a> · <a href="#license">License</a></p>
+<!-- readme-standards:end branding -->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/groupsum/wyrmctl/master/docs/images/marketing/wyrmctl-architecture-infographic.png" alt="wyrmctl architecture infographic">
-</p>
+---
 
-`wyrmctl-godaddy` is the GoDaddy DNS provider package for the Portwyrm wyrmctl CLI. Install it when you want desired-state DNS records or DNS diagnostics to resolve through GoDaddy instead of using only the base `wyrmctl` package.
+## Overview
 
-## Supported Python Versions
+### Summary
 
-`wyrmctl-godaddy` supports Python `3.10`, `3.11`, `3.12`, `3.13`, and `3.14`.
+wyrmctl-godaddy connects the Wyrmctl CLI to GoDaddy for DNS discovery, diagnostics, and supported record changes.
 
-## Why wyrmctl-godaddy
+### Why This Package
 
 - Adds GoDaddy DNS provider discovery to `wyrmctl`
 - Lets DNS workflows live beside proxy and certificate desired state
@@ -37,93 +43,13 @@
 - Supports operator diagnostics through `wyrmctl dns doctor`
 - Documents GoDaddy's record-set replacement behavior for safer automation
 
-## FAQ
+### When to Use
 
-### What is wyrmctl-godaddy?
+Install this provider when your desired-state DNS configuration targets zones managed by GoDaddy. Use the core CLI for proxy hosts, TLS certificates, and access lists.
 
-**Answer:** `wyrmctl-godaddy` is a Portwyrm extension package that teaches wyrmctl how to talk to the GoDaddy Domains API for DNS record operations and DNS provider diagnostics.
+### Features
 
-### When do I need wyrmctl-godaddy?
-
-**Answer:** You need `wyrmctl-godaddy` when your `wyrmctl` workflow includes GoDaddy-managed DNS records or when you want `wyrmctl` to validate GoDaddy DNS connectivity and credentials.
-
-### Does wyrmctl-godaddy work without wyrmctl?
-
-**Answer:** No. `wyrmctl-godaddy` is an extension package for `wyrmctl`, not a standalone CLI.
-
-### Can wyrmctl-godaddy set DNS records?
-
-**Answer:** Yes. The GoDaddy provider supports declarative A, AAAA, CNAME, TXT, MX, SRV, and CAA writes. MX records require `priority`. Its DNS mutation endpoint replaces all records for one `{type, name}` pair, so preserve existing values when managing multi-value records.
-
-### What credentials are required?
-
-**Answer:** GoDaddy API access requires `GODADDY_API_KEY` and `GODADDY_API_SECRET`. Account protection, domain locks, or product eligibility can still block DNS mutations even when credentials are valid.
-
-## Install
-
-Install the base CLI and the GoDaddy provider package together:
-
-```bash
-pipx install wyrmctl
-pipx inject wyrmctl wyrmctl-godaddy
-wyrmctl plugins list
-```
-
-With `uv`:
-
-```bash
-uv tool install wyrmctl
-uv tool install wyrmctl-godaddy
-wyrmctl plugins list
-```
-
-Inside a virtual environment:
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install wyrmctl wyrmctl-godaddy
-wyrmctl plugins list
-```
-
-## Configure GoDaddy
-
-Set the required environment variables:
-
-```bash
-export GODADDY_API_KEY=your-api-key
-export GODADDY_API_SECRET=your-api-secret
-```
-
-Optional for tests or alternate endpoints:
-
-```bash
-export GODADDY_API_BASE_URL=https://api.godaddy.com
-```
-
-## Verify Plugin Discovery
-
-Check that `wyrmctl` can discover the provider:
-
-```bash
-wyrmctl plugins list
-wyrmctl dns doctor --provider godaddy
-```
-
-## Minimal DNS Workflow
-
-Once the provider is installed and configured, `wyrmctl` can validate, plan, apply, or diagnose GoDaddy-backed DNS behavior through the base CLI:
-
-```bash
-wyrmctl validate desired-state/dns.yaml
-wyrmctl plan desired-state/dns.yaml --owner site-a
-wyrmctl apply desired-state/dns.yaml --owner site-a
-wyrmctl dns providers
-wyrmctl dns zones --provider godaddy
-wyrmctl dns records --provider godaddy --zone example.com
-```
-
-## GoDaddy API Surface
+The provider lists zones and records and exposes DNS capabilities to Wyrmctl. For GoDaddy, the Domains API lists records for an accessible domain.
 
 The provider follows the GoDaddy Domains API DNS record surface:
 
@@ -132,8 +58,6 @@ The provider follows the GoDaddy Domains API DNS record surface:
 - `GET /v1/domains/{domain}/records/{type}/{name}`: list records for one type and name.
 - `PUT /v1/domains/{domain}/records/{type}/{name}`: replace the full record set for one type and name.
 - `DELETE /v1/domains/{domain}/records/{type}/{name}`: delete records for one type and name.
-
-## Programmatic Record Operations
 
 `create_record()` is a convenience wrapper that replaces a `{type, name}` pair with one record. Use `replace_records()` when preserving multiple values for the same record name and type:
 
@@ -151,15 +75,284 @@ client.replace_records(
 client.delete_records("example.com", type="A", name="www")
 ```
 
-## Safety Notes
+### Non-Goals
+
+Continue to use GoDaddy tools to provision accounts, create DNS credentials, and manage registrar or hosted-zone settings. This package handles record workflows through Wyrmctl.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Use Python 3.10 through 3.14 and a compatible Wyrmctl installation. Live operations require GODADDY_API_KEY and GODADDY_API_SECRET with DNS API access.
+
+### Installation
+
+Install into the same Python environment as Wyrmctl. For an existing pipx installation, run `pipx inject wyrmctl wyrmctl-godaddy`. For uv tools, use `uv tool install --with wyrmctl-godaddy wyrmctl`.
+
+#### uv
+
+<!-- readme-standards:begin installation.uv -->
+```bash
+uv add wyrmctl-godaddy
+```
+<!-- readme-standards:end installation.uv -->
+
+#### pip
+
+<!-- readme-standards:begin installation.pip -->
+```bash
+python -m pip install wyrmctl-godaddy
+```
+<!-- readme-standards:end installation.pip -->
+
+#### Poetry
+
+<!-- readme-standards:begin installation.poetry -->
+```bash
+poetry add wyrmctl-godaddy
+```
+<!-- readme-standards:end installation.poetry -->
+
+### Quick Start
+
+#### Example
+
+<!-- readme-standards:begin example.quick-start -->
+Source: [examples/quick_start.py](https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/examples/quick_start.py).
+
+```python
+from importlib.metadata import entry_points
+
+plugin = next(iter(entry_points(group="wyrmctl.dns_providers", name="godaddy")))
+assert plugin.load()().name == plugin.name
+print(plugin.name)
+```
+<!-- readme-standards:end example.quick-start -->
+
+#### Expected Result
+
+The installed entry point loads and prints `godaddy`. It does not need credentials or a network connection.
+
+---
+
+## Usage
+
+### Common Workflows
+
+<!-- readme-standards:begin example.usage -->
+Source: [examples/usage.py](https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/examples/usage.py).
+
+```python
+from wyrmctl_godaddy import GoDaddyDnsProvider
+
+provider = GoDaddyDnsProvider()
+assert "A" in provider.capabilities().record_types
+print("A records supported")
+```
+<!-- readme-standards:end example.usage -->
+
+The example checks the provider’s A-record capability without contacting the API.
+
+Once the provider is installed and configured, `wyrmctl` can validate, plan, apply, or diagnose GoDaddy-backed DNS behavior through the base CLI:
+
+```bash
+wyrmctl validate desired-state/dns.yaml
+wyrmctl plan desired-state/dns.yaml --owner site-a
+wyrmctl apply desired-state/dns.yaml --owner site-a
+wyrmctl dns providers
+wyrmctl dns zones --provider godaddy
+wyrmctl dns records --provider godaddy --zone example.com
+```
+
+### Configuration
+
+Set the required environment variables:
+
+```bash
+export GODADDY_API_KEY=your-api-key
+export GODADDY_API_SECRET=your-api-secret
+```
+
+Optional for tests or alternate endpoints:
+
+```bash
+export GODADDY_API_BASE_URL=https://api.godaddy.com
+```
+
+### Error Handling
+
+Use `wyrmctl dns doctor --provider godaddy` to diagnose missing credentials or connectivity. Resolve any plan conflicts or API errors before running apply.
+
+### Best Practices
 
 - GoDaddy `PUT` replaces all records for the selected `{type, name}` pair.
 - Account-level domain locks, premium DNS status, protection settings, or product eligibility may block API changes even when credentials are valid.
 - Use least-privilege keys where available and avoid broad automation over unrelated domains.
 - Use wyrmctl owner metadata for desired DNS records so apply remains owner-scoped.
 
-## More Documentation
+---
+
+## Package Boundary
+
+### What It Owns
+
+The package owns GoDaddy request translation, response normalization, and the capabilities exported to the core DNS reconciler.
+
+### Public API and Import Surfaces
+
+`wyrmctl_godaddy.GoDaddyDnsProvider` is the Python provider class. The package also exposes client and configuration objects for application integrations.
+
+### Entry Points
+
+<!-- readme-standards:begin entry-points -->
+- `wyrmctl.dns_providers` → `godaddy` → `wyrmctl_godaddy.provider:GoDaddyDnsProvider`
+<!-- readme-standards:end entry-points -->
+
+### Injected Dependencies
+
+The provider accepts a client at construction for testing or integration. Otherwise it creates the GoDaddy client lazily using environment configuration.
+
+### Protocol Consumers
+
+Wyrmctl discovers `godaddy` through Python package metadata and consumes its `zones()`, `records(zone)`, and provider capability methods.
+
+### Extensions
+
+Use Wyrmctl’s DNS provider protocol for new providers or inject a test client into this provider to exercise request handling offline.
+
+---
+
+## Operations and Readiness
+
+### Operational Requirements
+
+Run the CLI in an environment that can reach the GoDaddy DNS API. Use credentials permitted to read the zone before planning and to change records before applying.
+
+### Health and Observability
+
+Check that `wyrmctl` can discover the provider:
+
+```bash
+wyrmctl plugins list
+wyrmctl dns doctor --provider godaddy
+```
+
+### Security and Resource Limits
+
+Keep API credentials out of desired state and logs. For GoDaddy, record replacement uses the GoDaddy domain, type, and name scope.
+
+### Compatibility
+
+wyrmctl-godaddy supports Python 3.10 through 3.14. The package manifest defines its compatible Wyrmctl versions, and `capabilities()` reports its supported record types.
+
+---
+
+## Verification
+
+### Tests
+
+Run `uv run pytest packages/wyrmctl-godaddy/tests` from the workspace. The suite uses local test doubles for the provider’s API.
+
+### Certification Status
+
+Repository CI tests the GoDaddy provider. These checks do not represent separate vendor certification.
+
+### Evidence
+
+The [provider test suite](https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/tests/test_godaddy.py) covers request handling and DNS record behavior.
+
+---
+
+## FAQ
+
+### Why
+
+**Why install wyrmctl-godaddy?**
+
+It adds GoDaddy DNS capabilities to the installed Wyrmctl CLI.
+
+### How
+
+**How can I confirm that Wyrmctl sees the plugin?**
+
+Run `wyrmctl plugins list` in the environment where both packages are installed and look for `godaddy`.
+
+### When
+
+**When do I need live credentials?**
+
+Supply them before listing or modifying live DNS records. The packaged discovery and capability examples run offline.
+
+---
+
+## Documentation and Related Packages
+
+### More Documentation
 
 - Related PyPI package: https://pypi.org/project/wyrmctl/
 - Repository: https://github.com/groupsum/wyrmctl
 - DNS provider docs: https://github.com/groupsum/wyrmctl/tree/master/docs/dns-providers.md
+
+### Related Packages
+
+[Wyrmctl](https://pypi.org/project/wyrmctl/) provides the CLI, desired-state contracts, and DNS planning workflow.
+
+### Project Links
+
+<!-- readme-standards:begin project-links -->
+- [Documentation](https://github.com/groupsum/wyrmctl/tree/master/packages/wyrmctl-godaddy)
+- [Homepage](https://github.com/groupsum/wyrmctl)
+- [Issues](https://github.com/groupsum/wyrmctl/issues)
+- [Repository](https://github.com/groupsum/wyrmctl)
+- [pypi: wyrmctl-godaddy](https://pypi.org/project/wyrmctl-godaddy/)
+<!-- readme-standards:end project-links -->
+
+---
+
+## Contributing
+
+### How to Contribute
+
+Submit changes through the Wyrmctl repository and include tests that exercise the relevant GoDaddy request or response.
+
+### Development Setup
+
+From the repository root, run `uv sync --all-packages` and `uv run pytest packages/wyrmctl-godaddy/tests`.
+
+### Notes for Maintainers
+
+Refresh managed README blocks with `uv run readme-standards render --all --write` after changing the manifest, entry points, or examples.
+
+---
+
+## Governance
+
+### Ownership and Decision Making
+
+GroupSum’s Wyrmctl maintainers review changes to the GoDaddy adapter and its published package.
+
+### Standards and Policies
+
+Follow the [provider contract](https://github.com/groupsum/wyrmctl/blob/master/docs/dns-providers.md) and [repository contributor guidance](https://github.com/groupsum/wyrmctl/blob/master/AGENTS.md) when changing DNS behavior.
+
+### Lifecycle and Migration
+
+The provider is maintained alongside the core CLI. Review the [repository releases](https://github.com/groupsum/wyrmctl/releases) and generate a fresh plan when upgrading wyrmctl-godaddy.
+
+---
+
+## License and Attribution
+
+### License
+
+<!-- readme-standards:begin license -->
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/groupsum/wyrmctl/blob/master/packages/wyrmctl-godaddy/LICENSE).
+<!-- readme-standards:end license -->
+
+### Notices
+
+<!-- readme-standards:begin notices -->
+No separate NOTICE file is declared. Review the license and bundled third-party attributions.
+<!-- readme-standards:end notices -->
