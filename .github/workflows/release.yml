@@ -185,12 +185,13 @@ jobs:
           if command -v gh >/dev/null 2>&1; then
             exit 0
           fi
-          asset_url="$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -o 'https://[^" ]*gh_[^" ]*_linux_amd64.tar.gz' | head -n 1)"
+          gh_dir="$(mktemp -d "$RUNNER_TEMP/wyrmctl-gh.XXXXXX")"
+          curl -fsSL https://api.github.com/repos/cli/cli/releases/latest -o "$gh_dir/release.json"
+          asset_url="$(grep -o 'https://[^" ]*gh_[^" ]*_linux_amd64.tar.gz' "$gh_dir/release.json" | sed -n '1p')"
           test -n "$asset_url"
-          curl -fsSL "$asset_url" -o /tmp/gh.tar.gz
-          tar -xzf /tmp/gh.tar.gz -C /tmp
-          gh_dir="$(find /tmp -maxdepth 1 -type d -name 'gh_*_linux_amd64' | head -n 1)"
-          test -n "$gh_dir"
+          curl -fsSL "$asset_url" -o "$gh_dir/gh.tar.gz"
+          tar -xzf "$gh_dir/gh.tar.gz" -C "$gh_dir" --strip-components=1
+          test -x "$gh_dir/bin/gh"
           echo "$gh_dir/bin" >> "$GITHUB_PATH"
 
       - name: Dispatch and wait for release gates
