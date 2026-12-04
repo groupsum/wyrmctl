@@ -17,8 +17,7 @@ permissions:
 jobs:
   pytest:
     name: Python ${{ matrix.python-version }}
-    runs-on:
-      group: shortlived
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
