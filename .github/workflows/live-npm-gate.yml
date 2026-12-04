@@ -16,8 +16,7 @@ permissions:
 
 jobs:
   e2e:
-    runs-on:
-      group: shortlived
+    runs-on: ubuntu-24.04
     env:
       COMPOSE_FILE: deploy/portwyrm/compose.ci.yml
       COMPOSE_PROJECT_NAME: wyrmctl-portwyrm-${{ github.run_id }}-${{ github.run_attempt }}
