@@ -1,6 +1,6 @@
 # Specs
 
-Generated entries: 37
+Generated entries: 38
 
 | id | number | title | status | kind |
 | --- | --- | --- | --- | --- |
@@ -41,3 +41,4 @@ Generated entries: 37
 | spc:1019 | 1019 | Plugin contract and migration registration | in_review | normative |
 | spc:1020 | 1020 | Versioned CLI automation and error contract | in_review | normative |
 | spc:1021 | 1021 | QUIC passthrough desired-state resource | accepted | normative |
+| spc:1022 | 1022 | HTTPS key exchange policy | draft | local-policy |
