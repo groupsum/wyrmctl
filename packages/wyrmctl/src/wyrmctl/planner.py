@@ -27,6 +27,7 @@ _PROXY_HOST_DEFAULTS: dict[str, Any] = {
     "advanced_config": "",
     "allow_websocket_upgrade": 0,
     "http2_support": 0,
+    "tls_key_exchange": {"policy": "inherit"},
     "enabled": 1,
     "locations": [],
     "hsts_enabled": 0,
@@ -106,7 +107,9 @@ class PlanOperation:
             "kind": self.kind.value,
             "owner": self.owner,
             "resource_id": self.resource_id,
-            "desired": asdict(self.desired) if self.desired else None,
+            "desired": {k: v for k, v in asdict(self.desired).items() if k != "tls_key_exchange" or v is not None}
+            if self.desired
+            else None,
             "existing": self.existing.to_dict() if self.existing else None,
             "reason": self.reason,
             "diff": self.diff,
@@ -181,6 +184,21 @@ def compute_plan(
 
         if opts.owner and identity.owner != opts.owner:
             continue
+
+        if resource.kind == ResourceKind.PROXY_HOST and resource.tls_key_exchange is not None:
+            from wyrmctl.tls import supported
+
+            if not supported(resource.tls_key_exchange, capabilities.tls_key_exchange):
+                conflicts.append(
+                    PlanConflict(
+                        code="unsupported_tls_key_exchange",
+                        message=f"Target cannot enforce requested TLS key exchange {resource.tls_key_exchange}",
+                        kind=resource.kind,
+                        owner=identity.owner,
+                        resource_id=identity.resource_id,
+                    )
+                )
+                continue
 
         if resource.kind == ResourceKind.ACCESS_LIST and not capabilities.access_list_metadata:
             conflicts.append(
@@ -424,6 +442,37 @@ def compute_plan(
                         PlanAction.DELETE, item.kind, existing=item, reason="owned resource absent from desired state"
                     )
                 )
+
+    tls = capabilities.tls_key_exchange
+    if tls.get("shared_https_listener") is True and isinstance(tls.get("default_config"), dict):
+        from wyrmctl.tls import listener_policy
+
+        inherited = {"policy": "inherit"}
+        listeners = {
+            host.id: listener_policy(host.raw.get("tls_key_exchange", inherited), tls)
+            for host in (*existing.proxy_hosts, *existing.redirection_hosts, *existing.dead_hosts)
+            if host.raw.get("certificate_id")
+        }
+        for index, operation in enumerate(operations):
+            host = operation.desired
+            if not isinstance(host, DesiredProxyHost) or not (host.certificate_id or host.certificate_ref):
+                continue
+            key = operation.existing.id if operation.existing else ("new", index)
+            selected = host.tls_key_exchange
+            if selected is None and key in listeners:
+                continue
+            listeners[key] = listener_policy(selected or inherited, tls)
+            if len(set(listeners.values())) > 1:
+                conflicts.append(
+                    PlanConflict(
+                        code="shared_tls_listener",
+                        message="Incompatible TLS groups on port 443. Change the global policy or use a separate listener.",
+                        kind=host.kind,
+                        owner=host.identity.owner,
+                        resource_id=host.identity.resource_id,
+                    )
+                )
+                break
 
     return Plan(operations=tuple(operations), conflicts=tuple(conflicts), existing_count=len(all_existing))
 

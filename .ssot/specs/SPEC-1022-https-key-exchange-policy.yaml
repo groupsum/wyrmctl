@@ -1,0 +1,19 @@
+schema_version: "0.2.0"
+kind: "spec"
+id: "spc:1022"
+number: 1022
+slug: "https-key-exchange-policy"
+title: "HTTPS key exchange policy"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "DesiredState v3 proxyHosts MAY specify tls_key_exchange. Omission preserves current policy. Explicit inherit resets it. Plans and applies reject unsupported policies and groups. Native capability changes invalidate artifacts. QUIC passthrough rejects TLS termination policy. Verification lives in packages/wyrmctl/tests/unit/test_tls_exchange.py."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  DesiredState v3 proxyHosts MAY specify tls_key_exchange. Omission preserves current policy. Explicit inherit resets it. Plans and applies reject unsupported policies and groups. Native capability changes invalidate artifacts. QUIC passthrough rejects TLS termination policy. Verification lives in packages/wyrmctl/tests/unit/test_tls_exchange.py.
+spec_kind: "local-policy"
+adr_ids: []

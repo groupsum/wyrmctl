@@ -58,6 +58,7 @@ class Capabilities:
     certificate_renew: bool = False
     schema_version: str | None = None
     access_list_metadata: bool = True
+    tls_key_exchange: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def empty(cls) -> Capabilities:
@@ -164,6 +165,7 @@ class Capabilities:
     def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,
+            **({"tls_key_exchange": self.tls_key_exchange} if self.tls_key_exchange else {}),
             "proxy_hosts": self.proxy_hosts.to_dict(),
             "certificates": self.certificates.to_dict(),
             "access_lists": self.access_lists.to_dict(),

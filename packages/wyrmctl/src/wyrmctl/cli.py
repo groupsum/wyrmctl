@@ -676,8 +676,7 @@ def _schema_command(args: argparse.Namespace, client: Any | None) -> int:
             Path(args.write).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         write_output(args.output, payload, json.dumps(payload, indent=2, sort_keys=True))
         return EXIT_OK
-    schema_doc = load_openapi_schema(args.schema) if args.schema else client.openapi_schema()  # type: ignore[union-attr]
-    capabilities = Capabilities.from_openapi(schema_doc)
+    capabilities = Capabilities.from_openapi(load_openapi_schema(args.schema)) if args.schema else client.capabilities()
     payload = capabilities.to_dict()
     if args.schema_command == "check":
         required = [

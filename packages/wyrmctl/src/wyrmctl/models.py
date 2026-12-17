@@ -221,6 +221,7 @@ class DesiredProxyHost:
     advanced_config: str = ""
     allow_websocket_upgrade: int = 0
     http2_support: int = 0
+    tls_key_exchange: dict[str, Any] | None = None
     enabled: int = 1
     locations: list[Any] = field(default_factory=list)
     hsts_enabled: int = 0
@@ -231,6 +232,7 @@ class DesiredProxyHost:
     @classmethod
     def from_mapping(cls, raw: Mapping[str, Any], *, path: str) -> DesiredProxyHost:
         """Parse a desired proxy host."""
+        from wyrmctl.tls import parse_policy
 
         raw = require_mapping(raw, path=path)
         missing = [name for name in ("domain_names", "forward_host", "forward_port", "meta") if name not in raw]
@@ -264,6 +266,10 @@ class DesiredProxyHost:
         certificate_id = optional_int(raw.get("certificate_id"), path=f"{path}.certificate_id")
         if access_list_id is not None and access_list_ref is not None:
             raise ValidationError(f"{path} may not set both access_list_id and access_list_ref")
+        if "tls_key_exchange" in raw:
+            policy = parse_policy(raw["tls_key_exchange"])
+            if policy["policy"] != "inherit" and not (certificate_id or certificate_ref):
+                raise ValidationError("Explicit TLS key exchange requires a certificate")
         if certificate_id is not None and certificate_ref is not None:
             raise ValidationError(f"{path} may not set both certificate_id and certificate_ref")
         return cls(
@@ -282,6 +288,7 @@ class DesiredProxyHost:
             meta=validate_metadata(raw["meta"], path=path),
             allow_websocket_upgrade=toggles["allow_websocket_upgrade"],
             http2_support=toggles["http2_support"],
+            tls_key_exchange=parse_policy(raw["tls_key_exchange"]) if "tls_key_exchange" in raw else None,
             enabled=toggles["enabled"],
             locations=list(locations),
             hsts_enabled=toggles["hsts_enabled"],
@@ -315,6 +322,7 @@ class DesiredProxyHost:
             "meta": dict(self.meta),
             "allow_websocket_upgrade": self.allow_websocket_upgrade,
             "http2_support": self.http2_support,
+            **({"tls_key_exchange": self.tls_key_exchange} if self.tls_key_exchange is not None else {}),
             "enabled": self.enabled,
             "locations": list(self.locations),
             "hsts_enabled": self.hsts_enabled,
@@ -445,6 +453,8 @@ class DesiredGenericResource:
         if "meta" not in raw:
             raise ValidationError(f"{path} missing required keys: meta")
         api_payload = mapping_or_empty(raw.get("api_payload"), path=f"{path}.api_payload")
+        if "tls_key_exchange" in raw or "tls_key_exchange" in api_payload:
+            raise ValidationError("tls_key_exchange requires a terminating proxy host")
         if kind in {ResourceKind.REDIRECTION_HOST, ResourceKind.DEAD_HOST}:
             if "domain_names" not in raw:
                 raise ValidationError(f"{path} missing required keys: domain_names")

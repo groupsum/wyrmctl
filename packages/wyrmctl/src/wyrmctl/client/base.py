@@ -57,6 +57,12 @@ class NpmClient:
         caps = Capabilities.from_openapi(self.openapi_schema())
         if caps.quic_passthrough_hosts.list:
             native = self._request("get", "/v2/capabilities", authenticated=True)
+            if (
+                isinstance(native, dict)
+                and native.get("provider") == "portwyrm"
+                and isinstance(native.get("tls_key_exchange"), dict)
+            ):
+                caps = replace(caps, tls_key_exchange=native["tls_key_exchange"])
             quic = native.get("quic_sni_passthrough") if isinstance(native, dict) else None
             if not isinstance(quic, dict) or quic.get("supported") is not True:
                 raise CapabilityError("provider advertises QUIC routes without supported QUIC SNI passthrough")

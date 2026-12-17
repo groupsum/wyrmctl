@@ -61,6 +61,11 @@ class ApplyEngine:
         if plan.conflicts:
             raise ConflictError("refusing to apply plan with conflicts")
         for operation in plan.operations:
+            if isinstance(operation.desired, DesiredProxyHost) and operation.desired.tls_key_exchange is not None:
+                from wyrmctl.tls import supported
+
+                if not supported(operation.desired.tls_key_exchange, self.capabilities.tls_key_exchange):
+                    raise ConflictError("Target cannot enforce requested TLS key exchange")
             if operation.desired is not None and operation.existing is not None:
                 self.created_by_resource_id.setdefault(operation.desired.identity.resource_id, operation.existing)
         result = ApplyResult(applied=True)
@@ -322,6 +327,7 @@ def _updateable_existing_payload(existing: ExistingResource) -> dict[str, Any]:
             "hsts_enabled",
             "hsts_subdomains",
             "http2_support",
+            "tls_key_exchange",
             "block_exploits",
             "caching_enabled",
             "allow_websocket_upgrade",
