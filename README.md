@@ -297,6 +297,18 @@ Then verify connectivity:
 wyrmctl health
 ```
 
+**HTTPS key exchange on PortWyrm**
+
+In a DesiredState v3 `spec.proxyHosts` entry with a certificate, add the following optional field.
+
+```yaml
+tls_key_exchange:
+  policy: custom
+  groups: [X25519MLKEM768, X25519]
+```
+
+Choose `inherit` to reset a host to the global policy. Omitting the field preserves the current setting. Other presets are `system_default`, `hybrid_preferred`, `hybrid_required` and `classical_only`. Only custom accepts groups. Use `wyrmctl schema capabilities` on a live target to inspect support. Capability changes invalidate reviewed plan artifacts. Legacy NPM targets reject explicit policies. PortWyrm validates listener-wide consistency before saving. QUIC passthrough leaves TLS termination with the backend.
+
 ### Error Handling
 
 - `0`: success
