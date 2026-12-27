@@ -64,6 +64,41 @@ def rollback_plan(plan: Plan) -> dict[str, Any]:
     return {"generated_at": utc_now(), "steps": steps}
 
 
+def artifact_apply_evidence(artifact: Any, result: Any, dns_result: Any) -> dict[str, dict[str, Any]]:
+    """Reference reviewed operations by index. Never copy provider state or DNS values."""
+    from wyrmctl.artifacts import ApplyReport
+
+    operations = tuple(
+        {"scope": scope, "operationIndex": index, "action": operation["action"]}
+        for scope, group in (("proxy", artifact.operations), ("dns", artifact.dns_operations))
+        for index, operation in enumerate(group)
+    )
+    report = ApplyReport(
+        artifact.artifact_id,
+        artifact.digest,
+        "complete",
+        operations,
+        {
+            "proxyApplied": result.applied,
+            "dnsApplied": dns_result.applied,
+            "proxyMutations": len(result.mutations),
+            "dnsMutations": len(dns_result.mutations),
+        },
+    )
+    binding = {"planArtifactDigest": report.plan_digest, "completedAt": report.completed_at}
+    reverse = {"create": "delete", "update": "restore", "delete": "recreate", "adopt": "restore"}
+    steps = [
+        {**operation, "action": reverse[operation["action"]]}
+        for operation in reversed(operations)
+        if operation["action"] != "noop"
+    ]
+    return {
+        "report": report.to_dict(),
+        "audit_log_path": {**binding, "ok": True, "operation": "apply", "summary": report.verification},
+        "rollback_plan": {**binding, "steps": steps},
+    }
+
+
 def transaction_report(
     plan: Plan,
     apply_result: Any | None = None,
