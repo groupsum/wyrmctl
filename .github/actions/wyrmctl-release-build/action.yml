@@ -13,6 +13,8 @@ runs:
         uv build --package wyrmctl-namecheap
         uv build --package wyrmctl-route53
     - shell: bash
+      run: uv run --locked python scripts/check_sdist_format.py dist/*.tar.gz
+    - shell: bash
       run: |
         uv run python -m wyrmctl compliance artifacts --output-dir .tmp/compliance --source-dir . --dist-dir dist
         uv run python -m wyrmctl compliance gate --artifact-dir .tmp/compliance

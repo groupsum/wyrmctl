@@ -27,3 +27,7 @@ jobs:
       - name: Check README Standards
         run: uv run --locked readme-standards check --all
       - uses: ./.github/actions/wyrmctl-schema-gate
+      - name: Validate source distribution archive formats
+        run: |
+          uv build --all-packages --sdist --out-dir .tmp/sdist-check
+          uv run --locked python scripts/check_sdist_format.py .tmp/sdist-check/*.tar.gz
