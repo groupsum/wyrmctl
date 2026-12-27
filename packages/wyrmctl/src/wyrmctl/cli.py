@@ -632,10 +632,22 @@ def _apply_plan_artifact(args: argparse.Namespace, client: Any) -> int:
         provider_capabilities={},
         api_profiles={"npm": capabilities.api_profile},
     )
+    paths = {
+        key: Path(path) for key in ("report", "audit_log_path", "rollback_plan") if (path := getattr(args, key, None))
+    }
+    resolved = {path.resolve() for path in paths.values()}
+    if len(resolved) != len(paths) or Path(args.artifact).resolve() in resolved:
+        raise ValidationError("apply evidence paths must be distinct from one another and from the reviewed artifact")
     result = ApplyEngine(client=client, capabilities=capabilities, existing_state=existing).apply(plan)
     from wyrmctl.dns import apply_dns_plan
 
     dns_result = apply_dns_plan(dns_plan, dns_providers)
+    if paths:
+        from wyrmctl.operational import artifact_apply_evidence, write_json
+
+        evidence = artifact_apply_evidence(artifact, result, dns_result)
+        for key, path in paths.items():
+            write_json(path, evidence[key])
     payload = {
         "ok": True,
         "artifact": artifact.digest,
