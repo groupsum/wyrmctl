@@ -60,7 +60,7 @@ Documentation = "https://github.com/groupsum/wyrmctl/tree/master/packages/wyrmct
 Issues = "https://github.com/groupsum/wyrmctl/issues"
 
 [build-system]
-requires = ["uv-build>=0.11.8,<0.12"]
+requires = ["uv-build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.readme_standards]
